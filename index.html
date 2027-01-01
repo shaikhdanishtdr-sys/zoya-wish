@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Late Wish for Zoya</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background: linear-gradient(160deg, #2a1b3d 0%, #44206b 45%, #0f1b3d 100%);
+    font-family: Georgia, "Times New Roman", serif;
+    color: #fff8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+  }
+  .star {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  .lantern {
+    position: absolute;
+    bottom: -120px;
+    font-size: 2.2rem;
+    animation: float linear infinite;
+    opacity: 0.85;
+  }
+  .card {
+    position: relative; z-index: 2;
+    max-width: 36rem;
+    padding: 2rem;
+  }
+  .kicker {
+    font-size: 0.95rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #ffc8dd;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.3s forwards;
+  }
+  h1 {
+    margin-top: 0.8rem;
+    font-size: clamp(2.4rem, 9vw, 4.6rem);
+    font-style: italic;
+    color: #ffd6a5;
+    text-shadow: 0 0 20px rgba(255, 214, 165, 0.5);
+    opacity: 0;
+    animation: fadeIn 1.4s ease 1s forwards;
+  }
+  .letter {
+    margin-top: 1.8rem;
+    font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+    line-height: 1.85;
+    color: #f4eaff;
+    min-height: 9rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 2s forwards;
+  }
+  .caret::after {
+    content: "|";
+    margin-left: 2px;
+    animation: blink 1s steps(2) infinite;
+  }
+  .sign {
+    margin-top: 1.6rem;
+    font-style: italic;
+    color: #ffc8dd;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 6s forwards;
+  }
+  .replay {
+    margin-top: 1.6rem;
+    background: transparent;
+    color: #ffd6a5;
+    border: 1px solid #ffd6a5;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    opacity: 0;
+    animation: fadeIn 1s ease 6.5s forwards;
+  }
+  .replay:hover { background: rgba(255, 214, 165, 0.15); }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+  @keyframes float {
+    from { transform: translateY(0) rotate(-4deg); }
+    to { transform: translateY(-120vh) rotate(4deg); }
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<div class="card" id="card">
+  <div class="kicker">A late wish, but an honest one</div>
+  <h1>For Zoya</h1>
+  <p class="letter caret" id="letter"></p>
+  <div class="sign">With all my heart</div>
+  <button class="replay" id="replay">Read it again</button>
+</div>
+
+<script>
+  const sky = document.getElementById('sky');
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = rand(0, 100) + 'vw';
+    s.style.top = rand(0, 100) + 'vh';
+    s.style.animationDelay = rand(0, 3) + 's';
+    sky.appendChild(s);
+  }
+
+  const lanterns = ['🏮', '✨', '🌙', '🎈'];
+  function spawnLantern() {
+    const l = document.createElement('div');
+    l.className = 'lantern';
+    l.textContent = lanterns[Math.floor(Math.random() * lanterns.length)];
+    l.style.left = rand(0, 95) + 'vw';
+    l.style.animationDuration = rand(12, 20) + 's';
+    sky.appendChild(l);
+    setTimeout(() => l.remove(), 20000);
+  }
+  for (let i = 0; i < 6; i++) setTimeout(spawnLantern, i * 700);
+  setInterval(spawnLantern, 2200);
+
+  const message =
+    "Zoya, I know this wish reaches you a little late, " +
+    "but every word in it is on time. " +
+    "I hope the new year has already started to treat you kindly, " +
+    "and that the days ahead bring you calm mornings, good news, " +
+    "and people who show up for you the way you deserve. " +
+    "Thank you for being exactly who you are. Happy New Year, 2027.";
+
+  const letter = document.getElementById('letter');
+  function type(i = 0) {
+    letter.textContent = message.slice(0, i);
+    if (i < message.length) setTimeout(() => type(i + 1), 38);
+    else letter.classList.remove('caret');
+  }
+  setTimeout(() => type(0), 2200);
+
+  document.getElementById('replay').addEventListener('click', () => {
+    letter.classList.add('caret');
+    type(0);
+  });
+</script>
+</body>
+</html>
